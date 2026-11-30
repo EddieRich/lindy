@@ -18,7 +18,8 @@ export function loadImageAsset(src) {
 function update(timestamp) {
 	var elapsed = (timestamp - lastTimestamp) / 1000;
 	lastTimestamp = timestamp;
-	if (screen === Screen.Main)
+
+  if (screen === Screen.Main)
 		updateMainScreen(elapsed);
 }
 
