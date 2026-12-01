@@ -1,52 +1,170 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Lindy</title>
-        <link rel="icon" href="data:," />
-        <script type="module" src="./game.js"></script>
-        <style>
-            * {
-                margin: 0;
-                padding: 0;
-                box-sizing: border-box;
-            }
-            html,
-            body {
-                margin: 0;
-                padding: 0;
-                width: 100%;
-                height: 100%;
-                overflow: hidden;
-                background: #000;
-            }
-            canvas {
-                anchor-name: --target-canvas;
-                position: fixed;
-                inset: 0;
-                width: 100dvw;
-                height: 100dvh;
-                max-width: none;
-                max-height: none;
-                object-fit: contain;
-            }
-            #main-overlay {
-                position: fixed;
-                position-anchor: --target-canvas;
-                top: anchor(center);
-                left: anchor(center);
-                translate: -50% -50%;
-                width: calc(min(anchor-size(width), anchor-size(height)) * 0.5);
-                aspect-ratio: 1 / 1;
-                background: rgba(0, 0, 255, 0.8);
-                border: 5px solid yellow;
-                border-radius: 20px;
-            }
-        </style>
-    </head>
-    <body>
-        <canvas></canvas>
-        <div id="main-overlay"></div>
-    </body>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Lindy</title>
+		<link rel="icon" href="data:," />
+		<script type="module" src="./game.js"></script>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+			html,
+			body {
+				margin: 0;
+				padding: 0;
+				width: 100%;
+				height: 100%;
+				overflow: hidden;
+				background: #000;
+			}
+			canvas {
+				anchor-name: --target-canvas;
+				position: fixed;
+				inset: 0;
+				width: 100dvw;
+				height: 100dvh;
+				max-width: none;
+				max-height: none;
+				object-fit: contain;
+			}
+			p {
+				margin-top: 0;
+				margin-bottom: 0.5rem;
+			}
+			.panel {
+				position: fixed;
+				position-anchor: --target-canvas;
+				top: anchor(center);
+				left: anchor(center);
+				translate: -50% -50%;
+				background: #cfb53b;
+				color: black;
+				border: 5px solid #00009c;
+				border-radius: 20px;
+				display: grid;
+				place-items: center;
+			}
+			.panel > h1 {
+				font-size: 8cqh;
+				font-weight: bold;
+			}
+			.panel > h2 {
+				font-size: 6cqh;
+			}
+			.panel > button {
+				font-size: 4vh;
+				font-weight: bold;
+				width: 70%;
+				margin: 0.5cqh 0;
+				padding: 0.5cqh 0;
+				background-color: white;
+				border: 3px solid black;
+				border-radius: 2vh;
+				transition:
+					box-shadow 0.3s ease,
+					transform 0.3s ease;
+			}
+			.panel > button:hover {
+				box-shadow: 0 0 5vh rgba(59, 130, 246, 0.6);
+				transform: scale(1.05);
+			}
+			.panel > button:active {
+				transform: scale(0.95);
+			}
+			#main-panel {
+				width: calc(min(anchor-size(width), anchor-size(height)) * 0.75);
+				height: fit-content;
+				padding: 5vh;
+				grid-template-rows: repeat(6, 1fr);
+			}
+			#how-to-play-panel {
+				width: 70%;
+				height: 94%;
+				grid-template-rows: 9fr 1fr;
+				display: none;
+			}
+			.document-grid {
+				width: 96%;
+				height: 96%;
+				overflow-y: auto;
+				padding: 1rem;
+				background-color: white;
+				border: 3px solid black;
+				border-radius: 1vh;
+				display: grid;
+				align-items: baseline; /* Aligns first line of title and paragraph */
+				/* Left column fits the widest title; right column fills the rest */
+				grid-template-columns: max-content 1fr;
+				grid-auto-rows: max-content;
+				column-gap: 8px; /* Space between left and right columns */
+				row-gap: 8px; /* Space between sections */
+			}
+			.section-title {
+				margin: 0;
+				font-weight: bold;
+				font-size: 3vh;
+				text-align: right;
+			}
+			.section-content {
+				font-size: 2vh;
+				text-align: left;
+			}
+			.section-content p:first-child {
+				margin-top: 0;
+			}
+			.section-content p:last-child {
+				margin-bottom: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<canvas></canvas>
+		<div id="main-panel" class="panel">
+			<h1>Lindy</h1>
+			<h2>The Flying Card Game</h2>
+			<button id="btn-newgame">New Game</button>
+			<button id="btn-resume">Resume</button>
+			<button id="btn-howtoplay">How To Play</button>
+			<button id="btn-settings">Settings</button>
+		</div>
+		<div id="how-to-play-panel" class="panel">
+			<div class="document-grid">
+				<div class="section-title">Goal:</div>
+				<div class="section-content">
+					<p>Fly 3200 miles by completing a set of Mileage cards as described below. To accomplish this, one not only builds up Mileage as quickly as he may, but also adds to the excitement by obstructing his opponents by the play of DELAY cards upon their HOP OFF cards.</p>
+					<p>To win, sixteen mileage cards are required as follows:</p>
+					<p>8 100 Mile Cards</p>
+					<p>4 200 Mile Cards</p>
+					<p>2 300 Mile Cards</p>
+					<p>2 500 Mile Cards</p>
+				</div>
+				<div class="section-title">Cards:</div>
+				<div class="section-content">
+					<p>HOP OFF CARDS are very important. An undelayed HOP OFF card must be displayed beside your playing space, otherwise your side cannot play any MILEAGE card, except to the DISCARD PILE (though you may, regardless of this, play a HOP OFF, of course, or play a DELAY card upon your Opponent’s HOP OFF, in any turn, or a HEAD WIND or FAVORABLE WIND card, etc.).</p>
+					<p>MILEAGE CARDS. 100 Miles, 200 Miles, 300 Miles, may be played when one has a HEAD WIND or a FAVORABLE WIND card displayed. 500 Miles is playable only when one’s FAVORABLE WIND card is displayed.</p>
+					<p>DELAY CARDS. DELIVERS MAIL, LANDS FOR GASOLINE, DESCENDS IN PARACHUTE may be placed upon an Opponent’s HOP OFF card to delay Opponent’s progress, as Opponents must, before making any further Mileage, play upon DELIVERS MAIL card a HOP OFF card;─ upon LANDS FOR GASOLINE card first a GASOLINE card and then a HOP OFF card;─ upon DESCENDS IN PARACHUTE card first a NEW PLANE card and then a HOP OFF card.</p>
+					<p>FAVORABLE WIND. The high Mileage cards “500 Miles” cannot be played unless that player or side has played a FAVORABLE WIND card at the side of his HOP OFF card. (The privilege of playing a 500 Miles card is cancelled when an Opponent plays a HEAD WIND card upon your FAVORABLE WIND card).</p>
+					<p>HEAD WIND. The use of a HEAD WIND card is chiefly for play upon an Opponent’s FAVORABLE WIND card (making it impossible thereby for the Opponent to play “500 Miles” cards until he covers the HEAD WIND card with another FAVORABLE WIND card).</p>
+					<p>100 Miles, 200 Miles, 300 Miles cards may be played whether a HEAD WIND card is displayed or not. It is understood Player is hampered by HEAD WIND, unless a FAVORABLE WIND card is displayed.</p>
+				</div>
+				<div class="section-title">Play:</div>
+				<div class="section-content">
+					<p>To start LINDY, The New Flying Game, the player chosen as Dealer shuffles the entire pack thoroughly, deals out FIVE cards to each player and places the rest of the pack face downward in the Centre of the table. This is the Drawing Pile.</p>
+					<p>Each player holds his five cards, called his “Hand”. The player at the left of the Dealer then draws the top card of the “Drawing Pile” to his Hand. If he holds or has drawn a HOP OFF card, he immediately plays the HOP OFF card to the table in front of him, thereby creating the “Airport” or playing space for himself and partner.</p>
+					<p>If he has no HOP OFF card, he discards FACE-UP to the center of the table alongside the DRAWING PILE, any one of the six cards in his hand, thus keeping only five cards in his hand. The new pile thus started face-up is called the DISCARD PILE and all discarded cards are played on this pile.</p>
+					<p>The next player then draws top card of “Drawing Pile,” plays a HOP OFF card if he has it, and if not discards one card to “DISCARD PILE”. Each player, in his turn, first draws a card and plays or discards as the case may be. Thus, he always has six cards from which to select his play, and only five left in his hand after playing.</p>
+					<p>The turn passes to the left, each player first drawing one card and then playing or discarding one, as his turn, his object being to add to his (or his side’s) mileage, or delay his opponents.</p>
+					<p>The “HOP OFF” card is really the admittance card of the game. After a HOP OFF card has been played, it is effective for that player and his partner until an Opponent plays a DELAY card upon it.</p>
+					<p>In any stage of the game, after an Opponent has played a DELAY card upon your HOP OFF card, another HOP OFF card must again be secured and played before you can continue scoring.</p>
+					<p>A FAVORABLE WIND card must have been played and exposed at the side of the HOP OFF card before a “500 Miles” card may be played. The other Mileage cards are playable at all times if a HOP OFF card is displayed. A HEAD WIND card played upon a FAVORABLE WIND card destroys the right to play the “high speed” 500 Miles cards. WHEN THE DRAWING PILE IS EXHAUSTED, ALL CARDS in the DISCARD PILE and ALL CARDS in the HOP OFF Piles except the top card of each pile, and also ALL CARDS in the piles containing FAVORABLE WIND and HEAD WIND cards, with the exception of the top card of each pile are picked up by the Dealer, very thoroughly reshuffled, and placed in the center of the table face-down to constitute the new DRAWING PILE. Good judgment in the use of DELAY and FAVORABLE WIND cards and in Discarding will do much toward winning.</p>
+					<p>The game proceeds until WON by the side or player first scoring 3200 Miles.</p>
+				</div>
+			</div>
+			<button id="btn-phtp-done">Done</button>
+		</div>
+	</body>
 </html>
